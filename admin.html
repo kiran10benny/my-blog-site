@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Train of Thought</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-bg">
+    <div class="admin-layout">
+        <header class="admin-header">
+            <div>
+                <h1 class="admin-title">Train of Thought Admin</h1>
+                <nav class="admin-nav mt-2">
+                    <button class="admin-tab active" data-target="adminPanel">Posts</button>
+                    <button class="admin-tab" data-target="messagesPanel">Messages</button>
+                    <button class="admin-tab" data-target="subscribersPanel">Subscribers</button>
+                    <button class="admin-tab" data-target="pickPanel">Pick of Month</button>
+                </nav>
+            </div>
+            <span class="admin-user">Logged in as Editor</span>
+        </header>
+
+        <main class="admin-main">
+            <!-- Render list or form here based on state via JS -->
+            <div id="adminPanel"></div>
+            
+            <div id="messagesPanel" style="display: none;">
+                <div class="admin-panel-header">
+                    <h2 class="admin-panel-title">Contact Messages</h2>
+                </div>
+                <div class="table-container" id="messagesTableContainer">
+                    <p style="padding: 2rem; color: #666;">Loading messages...</p>
+                </div>
+            </div>
+
+            <div id="subscribersPanel" style="display: none;">
+                <div class="admin-panel-header">
+                    <h2 class="admin-panel-title">Newsletter Subscribers</h2>
+                </div>
+                <div class="table-container" id="subscribersTableContainer">
+                    <p style="padding: 2rem; color: #666;">Loading subscribers...</p>
+                </div>
+            </div>
+
+            <div id="pickPanel" style="display: none;">
+                <div class="admin-panel-header">
+                    <h2 class="admin-panel-title">Manage Pick of the Month</h2>
+                </div>
+                <div id="pickFormContainer">
+                    <p style="padding: 2rem; color: #666;">Loading form...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <script src="script.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+</body>
+</html>

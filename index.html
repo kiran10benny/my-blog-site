@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Train of Thought</title>
+  <meta name="description" content="Everything is personal. Including this blog.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <!-- Header / Nav -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <div class="nav-brand">
+        <a href="index.html" aria-label="Home">
+          <p>Kiran Benny</p>
+          <i data-lucide="quote" class="brand-icon"></i>
+        </a>
+      </div>
+      <nav class="nav-links">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="blog.html">My Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-socials">
+
+        <a href="https://www.instagram.com/_kiran_benny__?igsh=MXVxMDAwazA4em5pcQ=="><i data-lucide="instagram"></i></a>
+        <a href="mailto:kiran23benny@gmail.com?subject=Contact from Website">
+          <i data-lucide="mail"></i>
+        </a>
+        <a href="https://github.com/kiran10benny"><i data-lucide="github"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+      <div class="container">
+        <p class="hero-tagline uppercase tracking-widest text-xs text-muted animate-on-scroll">Everything is personal.
+          Including this blog.</p>
+        <h1 class="hero-title font-serif animate-on-scroll delay-1">Train of Thought</h1>
+
+        <div class="hero-featured-post-container animate-on-scroll delay-2" id="heroFeaturedContainer">
+          <!-- Dynamic Featured Post Injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+      <div class="container wide-container">
+        <div class="grid grid-2 newsletter-grid">
+          <div>
+            <h2 class="font-serif newsletter-title mb-4 animate-on-scroll">Never Miss a New Post.</h2>
+            <p class="newsletter-text text-sm text-muted animate-on-scroll delay-1">
+              Get notified when new posts go live. Thoughtful writing and fresh ideas, delivered straight to your inbox.
+            </p>
+          </div>
+          <form id="newsletterForm" class="newsletter-form animate-on-scroll delay-2">
+            <div class="form-group border-bottom">
+              <label for="email" class="sr-only">Email address</label>
+              <input type="email" id="email" name="email" placeholder="Email *" required class="form-input">
+            </div>
+            <div class="form-checkbox">
+              <input type="checkbox" id="subscribe" required class="accent-black">
+              <label for="subscribe" class="text-xs text-muted">Yes, subscribe me to your newsletter. *</label>
+            </div>
+            <button type="submit" class="btn btn-subscribe">Subscribe</button>
+            <p id="newsletterStatus" class="text-sm mt-2 hidden" style="text-align: right;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Thoughts Section -->
+    <section class="latest-thoughts-section">
+      <div class="container wide-container">
+        <h2 class="font-serif text-center mb-16 latest-thoughts-title animate-on-scroll">Latest Thoughts</h2>
+        <!-- Simple mock grid here, script.js handles the full blog page injection -->
+        <div class="grid grid-3" id="latestThoughtsContainer">
+          <!-- Dynamic Latest Posts Injected by JS -->
+        </div>
+        <div class="text-center" style="margin-top: 4rem;">
+          <a href="blog.html" class="btn">All Posts</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section class="about-section" id="about">
+      <div class="container wide-container">
+        <div class="grid grid-2 about-grid">
+          <div class="about-image-wrapper border-frame animate-on-scroll">
+            <div class="about-image bg-stone">
+              <img src="assets/mypic.jpg" alt="">
+            </div>
+          </div>
+          <div class="about-content animate-on-scroll delay-1">
+            <span class="uppercase tracking-widest text-xs text-muted block mb-2">About Me</span>
+            <h2 class="font-serif about-title mb-5">This is the space to introduce visitors to your business or brand.
+              Briefly explain who's behind it, what it does and what makes it unique. Share its core values and what
+              your site has to offer.</h2>
+            <a href="#" class="btn">Read More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pick of the Month Section -->
+    <section class="pick-section">
+      <div class="container wide-container">
+        <div class="grid grid-2 pick-grid">
+          <div class="pick-content animate-on-scroll">
+            <h2 class="font-serif pick-title mb-4">My Pick<br>of The<br>Month</h2>
+            <p class="text-sm font-bold mb-8 text-black-80" id="homePickAuthorSubtitle">The Real Story / Sarah Williams
+            </p>
+            <p class="text-sm text-muted pick-excerpt line-clamp-3" id="homePickDesc">This is the space to describe the
+              product. Write a
+              short overview that includes important features, pricing and other relevant info for a potential buyer.
+              Consider adding an image or video to show off the product and entice visitors to make a purchase.</p>
+          </div>
+          <div class="pick-image-wrapper border-frame animate-on-scroll delay-1" id="homePickImageWrapper">
+            <div class="pick-image-bg" id="homePickImageBg">
+              <div class="pick-book-mockup" id="homePickMockup">
+                <div class="book-title font-serif" id="homePickMockupTitle">THE<br>REAL<br>STORY</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+      <div class="contact-bg-layers"></div>
+      <div class="container narrow-container text-center relative-z">
+        <h2 class="font-serif contact-title mb-16 animate-on-scroll">Drop Me a Line,<br> Let Me Know What You Think</h2>
+
+        <div class="contact-form-card animate-on-scroll delay-1">
+          <form id="contactForm" class="contact-form">
+            <div class="grid grid-2 form-row">
+              <div class="form-group text-left">
+                <label for="firstName" class="form-label text-xs">First name *</label>
+                <input type="text" id="firstName" required class="contact-input">
+              </div>
+              <div class="form-group text-left">
+                <label for="lastName" class="form-label text-xs">Last name *</label>
+                <input type="text" id="lastName" required class="contact-input">
+              </div>
+            </div>
+
+            <div class="form-group text-left mb-4 mt-4">
+              <label for="contactEmail" class="form-label text-xs">Email *</label>
+              <input type="email" id="contactEmail" required class="contact-input">
+            </div>
+
+            <div class="form-group text-left mb-8">
+              <label for="message" class="form-label text-xs">Message</label>
+              <textarea id="message" rows="4" class="contact-input textarea-resize"></textarea>
+            </div>
+
+            <div class="text-right">
+              <p id="contactStatus" class="text-sm mb-4 hidden" style="text-align: right;"></p>
+              <button type="submit" class="btn btn-dark">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <i data-lucide="quote" class="footer-icon"></i>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="#about">About</a>
+        <a href="blog.html">Blog</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-legal">
+        <a href="#">Accessibility Statement</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div class="footer-socials">
+        <div class="social-icons">
+          <a href="#"><i data-lucide="facebook"></i></a>
+          <a href="#"><i data-lucide="instagram"></i></a>
+          <a href="#"><i data-lucide="twitter"></i></a>
+          <a href="#"><i data-lucide="message-circle"></i></a>
+        </div>
+        <p class="copyright">&copy; 2026 by Train of Thought.<br>Powered by HTML & Vanilla JS.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+
+</html>
