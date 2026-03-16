@@ -7,6 +7,10 @@ const multer = require('multer');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.listen(PORT, () => {
+    console.log("Server running on port " + PORT);
+});
+
 // Middleware
 app.use(cors());
 app.use(express.json());
@@ -34,7 +38,7 @@ const db = new sqlite3.Database(dbPath, (err) => {
         console.error('Error opening database', err.message);
     } else {
         console.log('Connected to the SQLite database.');
-        
+
         // Ensure posts table exists
         db.run(`CREATE TABLE IF NOT EXISTS posts (
             id TEXT PRIMARY KEY,
@@ -125,12 +129,12 @@ app.post('/api/upload-image', upload.single('image'), (req, res) => {
 // Newsletter Subscription Endpoint
 app.post('/api/subscribe', (req, res) => {
     const { email } = req.body;
-    
+
     if (!email) {
         return res.status(400).json({ error: 'Email is required' });
     }
 
-    db.run(`INSERT INTO subscribers (email) VALUES (?)`, [email], function(err) {
+    db.run(`INSERT INTO subscribers (email) VALUES (?)`, [email], function (err) {
         if (err) {
             if (err.message.includes('UNIQUE constraint failed')) {
                 return res.status(409).json({ error: 'Email already subscribed' });
@@ -162,7 +166,7 @@ app.post('/api/contact', (req, res) => {
     db.run(
         `INSERT INTO messages (first_name, last_name, email, message) VALUES (?, ?, ?, ?)`,
         [firstName, lastName, email, message],
-        function(err) {
+        function (err) {
             if (err) {
                 return res.status(500).json({ error: 'Failed to send message' });
             }
@@ -207,7 +211,7 @@ app.post('/api/pick', upload.single('bookImage'), (req, res) => {
                 return res.status(500).json({ error: 'Database error' });
             }
             if (row && row.imageUrl) {
-               imageUrl = row.imageUrl;
+                imageUrl = row.imageUrl;
             }
             executeUpdate();
         });
@@ -219,7 +223,7 @@ app.post('/api/pick', upload.single('bookImage'), (req, res) => {
         db.run(
             `INSERT OR REPLACE INTO pick_of_month (id, title, author, description, imageUrl) VALUES (1, ?, ?, ?, ?)`,
             [title, author, description, imageUrl],
-            function(err) {
+            function (err) {
                 if (err) {
                     return res.status(500).json({ error: 'Failed to update Pick of the Month' });
                 }
@@ -243,7 +247,7 @@ app.get('/api/posts', (req, res) => {
 // Create a new post
 app.post('/api/posts', upload.single('coverImage'), (req, res) => {
     const { id, slug, title, date, excerpt, content } = req.body;
-    
+
     // Determine image URL
     // If a file was uploaded, use its path relative to the domain (e.g., /uploads/filename.jpg)
     // If not, we can provide a null or default image path if needed, we'll keep it null for now.
@@ -254,14 +258,14 @@ app.post('/api/posts', upload.single('coverImage'), (req, res) => {
     }
 
     const query = `INSERT INTO posts (id, slug, title, date, excerpt, content, imageUrl) VALUES (?, ?, ?, ?, ?, ?, ?)`;
-    db.run(query, [id, slug, title, date, excerpt, content, imageUrl], function(err) {
+    db.run(query, [id, slug, title, date, excerpt, content, imageUrl], function (err) {
         if (err) {
             res.status(500).json({ error: err.message });
             return;
         }
-        res.status(201).json({ 
-            message: "Post created successfully", 
-            post: { id, slug, title, date, excerpt, content, imageUrl } 
+        res.status(201).json({
+            message: "Post created successfully",
+            post: { id, slug, title, date, excerpt, content, imageUrl }
         });
     });
 });
@@ -269,8 +273,8 @@ app.post('/api/posts', upload.single('coverImage'), (req, res) => {
 // Delete a post
 app.delete('/api/posts/:id', (req, res) => {
     const id = req.params.id;
-    
-    db.run("DELETE FROM posts WHERE id = ?", id, function(err) {
+
+    db.run("DELETE FROM posts WHERE id = ?", id, function (err) {
         if (err) {
             res.status(500).json({ error: err.message });
             return;
